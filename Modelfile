@@ -1,0 +1,4 @@
+# Même modèle, avec une fenêtre assez grande pour lire plusieurs extraits de loi.
+# L'API compatible OpenAI d'Ollama ne permet pas de régler cela par requête (4096 par défaut).
+FROM qwen2.5-coder:7b
+PARAMETER num_ctx 8192

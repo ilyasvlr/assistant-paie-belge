@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant paie belge</title>
+<style>
+  :root { --ink: #1c2430; --muted: #515c6b; --line: #cfd6de; --accent: #0b5c53; --paper: #fff; --back: #f3f6f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--ink); font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 0 0 .5rem; text-wrap: balance; }
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  form { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 1rem; }
+  label { flex-basis: 100%; font-weight: 600; }
+  input { flex: 1 1 16rem; min-width: 0; font: inherit; color: inherit; background: var(--paper); padding: .7rem .85rem; border: 1px solid #7b8794; border-radius: 6px; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; }
+  form button { padding: .7rem 1.3rem; border: 0; background: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .6; cursor: wait; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #examples { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 2rem; list-style: none; }
+  #examples button { padding: .4rem .75rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: .92rem; text-align: left; }
+  #answer { font-size: 1.2rem; }
+  #result h2 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+  blockquote { margin: 0 0 1rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+  blockquote p { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: .5rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+</style>
+<main>
+  <h1>Assistant paie belge</h1>
+  <p>Posez une question sur les salaires, les congés ou les préavis. La réponse s'appuie sur les textes du SPF Emploi, avec l'extrait exact.</p>
+  <form>
+    <label for="q">Votre question</label>
+    <input id="q" required minlength="3" maxlength="500" autocomplete="off">
+    <button>Demander</button>
+  </form>
+  <ul id="examples" aria-label="Exemples de questions">
+    <li><button type="button">Quel préavis pour licencier un travailleur engagé en 2019 avec 7 ans d'ancienneté ?</button></li>
+    <li><button type="button">Combien de jours dure le congé de naissance ?</button></li>
+    <li><button type="button">Mes chèques-repas sont périmés, que faire ?</button></li>
+  </ul>
+  <section id="result" aria-live="polite" hidden>
+    <p id="answer"></p>
+    <div id="proof" hidden>
+      <h2>Extraits officiels</h2>
+      <div id="sources"></div>
+    </div>
+  </section>
+  <footer class="muted">
+    <p>Information générale, pas un avis juridique. Seuls les textes légaux font foi. Pages consultées le 29 décembre 2026 sur emploi.belgique.be. Ne saisissez pas de données personnelles.</p>
+  </footer>
+</main>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const input = $("#q"), submit = $("form button");
+
+  function quote({ title, url, quote }) {
+    const block = document.createElement("blockquote");
+    const text = document.createElement("p");
+    text.textContent = quote;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = title;
+    block.append(text, link);
+    return block;
+  }
+
+  $("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submit.disabled = true;
+    $("#result").hidden = false;
+    $("#proof").hidden = true;
+    $("#answer").textContent = "Lecture des textes officiels…";
+    try {
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: input.value }),
+      });
+      if (!response.ok) throw new Error();
+      const { answer, sources } = await response.json();
+      $("#answer").textContent = answer;
+      $("#sources").replaceChildren(...sources.map(quote));
+      $("#proof").hidden = sources.length === 0;
+    } catch {
+      $("#answer").textContent = "Le service n'a pas répondu correctement. Vérifiez que le modèle est lancé, puis réessayez.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  $("#examples").addEventListener("click", ({ target }) => {
+    if (target.tagName !== "BUTTON" || submit.disabled) return;
+    input.value = target.textContent;
+    $("form").requestSubmit();
+  });
+</script>
+</html>
