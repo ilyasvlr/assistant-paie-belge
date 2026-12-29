@@ -50,6 +50,48 @@ Il faut donc lire l'extrait affiché avant d'utiliser une réponse.
 
 ## Fonctionnement
 
+**Préparation, une seule fois**
+
+```mermaid
+flowchart LR
+    pages["40 pages<br/>du SPF Emploi"] --> chunks["Découpage en<br/>416 morceaux"]
+    chunks --> embed["Embeddings<br/>multilingual-e5-small"]
+    embed --> index[("Index SQLite<br/>textes et vecteurs")]
+
+    classDef model fill:#dbe7ff,stroke:#3b5b9d,color:#14213d
+    classDef code fill:#d8f0ea,stroke:#0b5c53,color:#0b2e2a
+    class chunks code
+    class embed model
+```
+
+**À chaque question**
+
+```mermaid
+flowchart TB
+    question(["Question"]) --> kind{"Calcul de<br/>préavis ?"}
+    kind -- oui --> table["Le code lit<br/>le tableau officiel"]
+    kind -- non --> words["Recherche par mots<br/>BM25"]
+    kind -- non --> sense["Recherche par sens<br/>embeddings"]
+    words --> rerank["Fusion et reranking<br/>garde les 4 meilleurs"]
+    sense --> rerank
+    rerank --> llm["LLM local, Qwen 7B<br/>rédige et cite ses lignes"]
+    llm --> figures{"Chiffres dans<br/>la source ?"}
+    figures -- oui --> topic{"Bon sujet ?"}
+    table --> answer(["Réponse et<br/>ligne officielle"])
+    topic -- oui --> answer
+    topic -- non --> refuse(["Refus"])
+    figures -- non --> refuse
+
+    classDef model fill:#dbe7ff,stroke:#3b5b9d,color:#14213d
+    classDef code fill:#d8f0ea,stroke:#0b5c53,color:#0b2e2a
+    classDef stop fill:#fde2dc,stroke:#a33a25,color:#4a1408
+    class sense,rerank,llm,topic model
+    class kind,table,words,figures code
+    class refuse stop
+```
+
+Bleu : modèles d'IA. Vert : code classique. Rouge : refus.
+
 1. **Textes** : 40 pages officielles converties en Markdown, tableaux compris.
 2. **Recherche** : par mots et par sens, puis un second modèle classe les meilleurs passages.
 3. **Réponse** : le modèle désigne des numéros de ligne. Le code affiche la ligne originale, donc
