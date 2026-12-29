@@ -14,11 +14,14 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from src import config
+from src.models import reranker
 from src.retrieve import Passage
 
 log = logging.getLogger("uvicorn.error")
 
 NO_ANSWER = "Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés."
+
+MIN_SCORE = 0.0
 
 SYSTEM = """Tu aides un service de paie en Belgique. Tu réponds en français, à partir des lignes
 numérotées de textes officiels et de rien d'autre.
@@ -83,6 +86,17 @@ def numbers(text: str) -> set[str]:
     return {d.replace(".", "") for d in digits} | set(words)
 
 
+def on_topic(question: str, sources: list[Source]) -> bool:
+    """Au moins une ligne citée répond-elle à la question, selon le modèle de recherche ?
+
+    Le modèle de langage peut citer un vrai chiffre sur un autre sujet. Il ne sait pas se relire :
+    aux essais, il validait 2 de ses 3 réponses hors sujet. Ce score les bloque toutes les 3.
+    """
+    # ponytail: seuil fixe, choisi sur les questions D et R ; à revoir si le modèle change.
+    texts = [f"{source.title}\n{source.quote}" for source in sources]
+    return max(reranker().rerank(question, texts)) > MIN_SCORE
+
+
 def number_lines(passages: list[Passage]) -> list[Source]:
     """Toutes les lignes des passages, dans l'ordre. La ligne n° 1 est à l'indice 0."""
     return [
@@ -143,4 +157,8 @@ def generate(question: str, passages: list[Passage], chain: Runnable | None = No
             context += f"\n## {title}\n"
         context += f"[{number}] {line.quote}\n"
     output = (chain or build_chain()).invoke({"context": context, "question": question})
-    return check(output, lines, question)
+    answer = check(output, lines, question)
+    if answer.answerable and not on_topic(question, answer.sources):
+        log.info("refus : les lignes citées parlent d'autre chose")
+        return Answer(answer=NO_ANSWER, answerable=False, sources=[])
+    return answer

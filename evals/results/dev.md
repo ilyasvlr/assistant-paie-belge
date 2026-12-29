@@ -1,7 +1,7 @@
 # Résultats : dev
 
-- Réponses justes : 7/8
-- Bonne page citée : 8/8
+- Réponses justes : 6/8
+- Bonne page citée : 7/8
 - Questions sans réponse refusées : 2/2
 - Temps médian : 11 s
 
@@ -78,25 +78,9 @@ Le salaire doit être payé au plus tard le 7ème jour ouvrable suivant la péri
 >
 > https://emploi.belgique.be/fr/themes/remuneration/protection-de-la-remuneration/epoque-et-date-de-paiement
 
-## D07 (juste) Pendant combien de jours l'employeur continue-t-il à payer un employé malade ?
+## D07 (**FAUX**) Un employé en service depuis 2 ans tombe malade. Pendant combien de jours son employeur continue-t-il à le payer ?
 
-L'employeur continue à payer un employé malade pendant les 30 premiers jours d'incapacité de travail. Pour les ouvriers, cela commence à partir du 1er jour de la période de salaire garanti, tandis que pour les employés, cela commence à partir du 1er jour de la période de 30 jours d'incapacité de travail.
-
-> Pendant les 30 premiers jours calendrier d’incapacité de travail, l’ouvrier maintient son salaire de la manière suivante :
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
-
-> L’employé conserve le droit à sa rémunération à charge de l’employeur durant la première période de 30 jours d’incapacité de travail, quelle que soit son ancienneté. L’assurance maladie-invalidité intervient ensuite, à partir du 31ème jour.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
-
-> L'employé, en incapacité de travail des suites d’un accident du travail, d’un accident sur le chemin du travail ou d’une maladie professionnelle conserve, à charge de l'employeur, le droit à sa rémunération pendant les 30 premiers jours d'incapacité de travail. Les indemnités journalières afférentes à cette période sont versées à l'employeur par l'organisme compétent en matière d'accidents du travail ou par le Fonds des Maladies Professionnelles.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
-
-> | 1er au 30e jour | 100 % |
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
 ## D08 (**FAUX**) Quelle est la durée du congé de maternité, et pour des jumeaux ?
 

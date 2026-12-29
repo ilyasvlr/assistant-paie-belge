@@ -2,7 +2,9 @@
 
 Usage : python -m evals.harness --retrieval-only    recherche seule, quelques secondes
         python -m evals.harness --split dev         questions de réglage (D)
-        python -m evals.harness --split test        questions de contrôle (T)
+        python -m evals.harness --split refus       réglage des refus (R)
+        python -m evals.harness --split test        premier contrôle (T), déjà vu
+        python -m evals.harness --split controle    second contrôle (C)
 
 Aucune IA ne note : une réponse est juste si elle contient les chiffres attendus.
 """
@@ -75,7 +77,7 @@ def report(name: str, rows: list[dict]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--split", choices=("dev", "refus", "test", "controle"), default="dev")
     parser.add_argument("--retrieval-only", action="store_true")
     parser.add_argument("--pause", type=float, default=3, help="secondes de repos pour la machine")
     args = parser.parse_args()

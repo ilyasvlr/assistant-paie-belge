@@ -73,6 +73,12 @@ def test_question_is_never_search_syntax(retriever, question):
     retriever.search(question)
 
 
+def test_a_true_line_about_another_topic_is_refused(retriever):
+    chain = RunnableLambda(lambda _: output(lines=[1, 2], answer="10 euros."))
+    question = "Quel est le montant maximum du budget mobilité ?"
+    assert not ask(question, retriever, chain).answerable
+
+
 def test_api(retriever, monkeypatch):
     fixed = output(answer="10 euros.")
     chain = RunnableLambda(lambda _: fixed)

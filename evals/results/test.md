@@ -1,8 +1,8 @@
 # Résultats : test
 
-- Réponses justes : 13/16
-- Bonne page citée : 16/16
-- Questions sans réponse refusées : 2/4
+- Réponses justes : 11/16
+- Bonne page citée : 13/16
+- Questions sans réponse refusées : 4/4
 - Temps médian : 13 s
 
 ## T01 (juste) On licencie un travailleur engagé le 1er septembre 2026 qui a 4 mois d'ancienneté. Quel préavis ?
@@ -32,23 +32,11 @@ De 17 ans ou plus : 52 semaine(s)
 >
 > https://emploi.belgique.be/fr/themes/contrats-de-travail/fin-du-contrat-de-travail/fin-du-contrat-duree-indeterminee-11
 
-## T04 (juste) Mes chèques-repas sont périmés, est-ce que je peux les récupérer ?
+## T04 (**FAUX**) Mes chèques-repas sont périmés, est-ce que je peux les récupérer ?
 
-Les titres-repas périmés peuvent être réactivés dans les trois mois suivant leur échéance. La première demande de réactivation est gratuite, tandis que les demandes suivantes peuvent coûter un maximum de 5 euros. Les titres-repas réactivés ont une durée de validité de trois mois.
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
-> La durée de validité des titres-repas est limitée à 12 mois. Cette période commence à courir à partir du moment où le titre-repas est placé sur le compte titres-repas.
->
-> https://emploi.belgique.be/fr/themes/remuneration/titres-repas
-
-> Cependant, dans les trois mois suivant leur échéance les titres-repas périmés peuvent faire l'objet de la part du travailleur d'une demande de réactivation unique auprès de l'éditeur des titres-repas. La première demande de réactivation formulée par le travailleur est gratuite indépendamment du nombre de titres-repas pour lesquels l'activation est demandée. Les éventuelles demandes de réactivation suivantes peuvent, quel que soit le nombre de titres-repas concernés par la demande, être soumises au paiement d'un coût maximal de 5 euros à charge du travailleur sauf si le travailleur peut démontrer une force majeure.
->
-> https://emploi.belgique.be/fr/themes/remuneration/titres-repas
-
-> Attention : Les titres-repas réactivés ont une durée de validité de trois mois.
->
-> https://emploi.belgique.be/fr/themes/remuneration/titres-repas
-
-## T05 (juste) Quel sursalaire pour les heures complémentaires d'un travailleur à temps partiel ?
+## T05 (**FAUX**) Quel sursalaire pour les heures complémentaires d'un travailleur à temps partiel ?
 
 Le sursalaire pour les heures complémentaires d'un travailleur à temps partiel peut varier en fonction du jour de la semaine. Pour les prestations pendant la semaine, y compris le samedi, le sursalaire est de 50%. Pour les prestations un dimanche ou un jour férié, le sursalaire est de 100%. Dans l'exemple donné, 16 heures sont payées à 50% et 4 heures à 100%.
 
@@ -100,29 +88,13 @@ Vous pouvez prendre trois jours à choisir par vous-même pendant la période co
 >
 > https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au-5
 
-## T09 (**FAUX**) Faut-il un certificat médical pour un seul jour de maladie ?
+## T09 (**FAUX**) Mon entreprise exige un certificat médical. En faut-il un pour un seul jour de maladie ?
 
-Non, un certificat médical n'est pas nécessaire pour un seul jour de maladie, sauf si l'employeur le demande ou si une convention collective le prescrit. Cependant, le travailleur doit informer immédiatement son employeur de son incapacité de travail et communiquer l'adresse où il se trouve si il ne se trouve pas à son lieu de résidence habituel.
-
-> Exception : pas d'obligation de présenter un certificat médical deux fois par année calendrier pour le premier jour d'incapacité de travail.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
-
-> Dans la mesure où il existe une obligation dans l'entreprise de présenter un certificat médical - soit sur base d'une convention collective de travail, soit sur base du règlement du travail - le travailleur est dispensé de cette obligation deux fois par année calendrier pour le premier jour d'une incapacité de travail. Le travailleur qui fait usage de cette exception n'est pas non plus tenu de présenter un certificat médical à la demande de l'employeur.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
-
-> Cette exception s'applique tant à une incapacité de travail d'un jour qu'au premier jour d'une période d'incapacité de travail plus longue.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/suspension-du-contrat-de-travail/causes-de-suspension-propres-au
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
 ## T10 (**FAUX**) Quelle part du salaire l'employeur peut-il retenir au maximum pour rembourser une avance ?
 
-L'employeur ne peut retenir unilatéralement un montant qui a été payé indûment, sur une rémunération à payer plus tard.
-
-> des avances en argent faites par l’employeur, c-à-d des avances sur une rémunération non encore gagnée (comme, par exemple, dans le cadre d’un contrat de prêt conclu entre l’employeur et le travailleur) ; l’employeur ne peut retenir unilatéralement un montant qui a été payé indûment, sur une rémunération à payer plus tard (Cass., 19 janvier 2004, R.W., 2004-05, 509) ;
->
-> https://emploi.belgique.be/fr/themes/remuneration/protection-de-la-remuneration/retenues-sur-remuneration
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
 ## T11 (juste) Quelle part de la rémunération peut être payée en nature ?
 
@@ -204,25 +176,13 @@ L'indemnité vélo par kilomètre en 2025 est de 0,29 euros par kilomètre (apr�
 >
 > https://emploi.belgique.be/fr/themes/remuneration/intervention-de-lemployeur-dans-les-frais-de-deplacement-domicile-lieu-de
 
-## T17 (**FAUX**) Quel est le taux du précompte professionnel sur un double pécule de vacances ?
+## T17 (juste) Quel est le taux du précompte professionnel sur un double pécule de vacances ?
 
-Le précompte professionnel sur un double pécule de vacances est de 10,09%.
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
-> Un précompte de 10,09% est retenu sur ce montant.
->
-> https://emploi.belgique.be/fr/themes/jours-feries-et-conges/vacances-seniors
+## T18 (juste) Quel est le montant maximal de la pension légale par mois ?
 
-## T18 (**FAUX**) À quel âge peut-on partir à la pension légale ?
-
-L'âge légal de la pension est de 65 ans. Si l'employeur met fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension, le délai de préavis est de maximum vingt-six semaines.
-
-> Licenciement en vue de l’arrivée à l’âge légal de la pension
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/fin-du-contrat-de-travail/fin-du-contrat-duree-indeterminee-2
-
-> Toutefois, en cas de licenciement, lorsque l’employeur met fin au contrat de travail conclu pour une durée indéterminée à partir du premier jour du mois qui suit celui au cours duquel le travailleur atteint l'âge légal de la pension (65 ans), le délai de préavis est de maximum vingt-six semaines. En d’autres termes, lorsqu’on obtient un délai de préavis plus long en application des règles normales, il sera ramené à 26 semaines.
->
-> https://emploi.belgique.be/fr/themes/contrats-de-travail/fin-du-contrat-de-travail/fin-du-contrat-duree-indeterminee-2
+Je n'ai pas trouvé de réponse vérifiable dans les textes officiels indexés.
 
 ## T19 (juste) Quel est le salaire minimum d'un informaticien dans la CP 200 ?
 

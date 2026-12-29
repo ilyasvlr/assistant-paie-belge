@@ -17,29 +17,39 @@ est conçu pour refuser de répondre. Tout tourne en local, sans service payant.
 
 ## Résultats
 
-Contrôle sur 20 questions non utilisées pour les réglages, passées une seule fois :
+| Mesure | Premier contrôle, avant correction | Même jeu, après | Second contrôle, questions neuves |
+|---|---:|---:|---:|
+| Réponses justes | 13/16 | 11/16 | 10/10 |
+| Questions sans réponse refusées | 2/4 | 4/4 | 10/10 |
+| Réponses fausses ou incomplètes affichées | 5/20 | 2/20 | 0/20 |
 
-| Mesure | Résultat |
-|---|---:|
-| Réponses justes | 13/16 |
-| Bonne page citée | 16/16 |
-| Questions hors sujet refusées | **2/4** |
-| Temps médian par question (Mac, modèle 7B local) | 13 s |
+Temps médian : 11 à 13 s par question, avec un modèle 7B local sur Mac.
 
-Trois des 13 bonnes réponses sont des préavis calculés par le code. Avec le modèle de langage seul,
-le score est de 10/13. Une réponse est « juste » si elle contient les chiffres ou les mots attendus.
-Le détail est dans [`evals/results`](evals/results).
+**Comment lire ce tableau**
+
+- Le premier contrôle a révélé un défaut : l'assistant répondait parfois à côté au lieu de refuser.
+  Une règle a été ajoutée, réglée sur d'autres questions.
+- L'assistant est devenu plus prudent. Il affiche moins d'erreurs, mais refuse aussi quelques
+  questions dont il a la réponse.
+- Les deux premières colonnes ne sont pas strictement comparables : quatre questions de ce jeu ont
+  été précisées, durcies ou remplacées entre les deux passages.
+- Le second contrôle a été passé une seule fois. Ses questions sont plus simples, souvent un seul
+  chiffre à trouver : **10/10 ne veut pas dire que l'assistant est fiable à 100 %**. Sur ses 10
+  refus, 2 viennent de la nouvelle règle.
+- Une réponse est « juste » si elle contient les chiffres ou les mots attendus.
+
+Le détail de chaque réponse est dans [`evals/results`](evals/results).
 
 ### Erreurs connues
 
 - **Décès d'un enfant** : la bonne ligne (dix jours) est affichée, mais la réponse parle d'autre chose.
-- **Certificat médical** : la réponse oublie la limite de deux fois par an.
-- **Retenue sur salaire** : la réponse ne donne pas le maximum d'un cinquième.
-- **Précompte sur le double pécule** : l'assistant donne un taux qui concerne les vacances seniors.
-- **Âge de la pension** : il reprend « 65 ans », cité en passant dans une page sur le préavis, au
-  lieu de refuser.
-- **Date de paiement du salaire** (question de réglage) : comptée juste, car le bon chiffre est
-  présent, mais la phrase mélange deux règles.
+- **Heures complémentaires** : la réponse oublie les 12 premières heures du mois, sans sursalaire.
+- **Congé de maternité pour des jumeaux** : la réponse donne le maximum (19 semaines) sans la règle
+  de base (17).
+- **Date de paiement du salaire** : comptée juste, car le bon chiffre est présent, mais la phrase
+  mélange deux règles.
+- **Refus en trop** : chèques-repas périmés, certificat médical, retenue pour une avance, salaire
+  garanti en cas de maladie.
 
 Il faut donc lire l'extrait affiché avant d'utiliser une réponse.
 
@@ -49,7 +59,8 @@ Il faut donc lire l'extrait affiché avant d'utiliser une réponse.
 2. **Recherche** : par mots et par sens, puis un second modèle classe les meilleurs passages.
 3. **Réponse** : le modèle désigne des numéros de ligne. Le code affiche la ligne originale, donc
    une citation ne peut pas être déformée.
-4. **Contrôle** : un chiffre absent des pages citées bloque la réponse.
+4. **Contrôle** : la réponse est bloquée si un chiffre est absent des pages citées, ou si les lignes
+   citées parlent d'un autre sujet que la question.
 5. **Préavis** : le code lit directement le bon tableau. S'il manque la date d'engagement, il la
    demande.
 
@@ -71,7 +82,7 @@ Ouvrir ensuite http://127.0.0.1:8000.
 
 ```bash
 uv run pytest                                # tests, sans modèle de langage
-uv run python -m evals.harness --split test  # mesure complète, environ 6 minutes
+uv run python -m evals.harness --split controle  # 20 questions, environ 5 minutes
 ```
 
 ## Limites
