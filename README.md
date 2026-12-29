@@ -8,12 +8,7 @@ est conçu pour refuser de répondre. Tout tourne en local, sans service payant.
 
 ## Exemple
 
-> **On licencie un travailleur engagé le 1er septembre 2026 qui a 4 mois d'ancienneté. Quel préavis ?**
->
-> En cas de licenciement, l'employeur doit respecter un préavis de 1 semaine.
->
-> *Source : SPF Emploi, contrats dont l'exécution commence à partir du 1er août 2026, de 0 à moins
-> de 6 mois.*
+<img src="docs/capture.png" width="700" alt="Question : préavis d'un travailleur licencié après 4 mois, engagé en août 2026. Réponse : 1 semaine, avec la ligne officielle du tableau et le lien vers la page du SPF Emploi.">
 
 ## Résultats
 
